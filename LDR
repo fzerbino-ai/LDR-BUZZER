@@ -1,0 +1,28 @@
+int ldrPin = A0;     // Pin analógico donde está el LDR
+int ledPin = 8;      // LED rojo
+int buzzerPin = 9;   // Buzzer activo
+int valorLDR = 0;    // Variable para guardar lectura
+
+// Ajustá este valor según tu ambiente de luz
+int umbral = 500;    
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600); // Para ver valores en monitor serie
+}
+
+void loop() {
+  valorLDR = analogRead(ldrPin);  
+  Serial.println(valorLDR); // Debug: ver el valor que lee el LDR
+
+  if (valorLDR < umbral) {  
+    // Menos luz → alguien pasó o hizo sombra
+    digitalWrite(ledPin, HIGH);
+    digitalWrite(buzzerPin, HIGH); // El buzzer activo suena
+  } else {
+    digitalWrite(ledPin, LOW);
+    digitalWrite(buzzerPin, LOW);  // Apaga el buzzer
+  }
+
+  delay(100); // Pequeña pausa para estabilidad
